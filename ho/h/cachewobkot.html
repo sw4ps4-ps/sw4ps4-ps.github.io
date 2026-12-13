@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html manifest="wobkot.manifest">
+<head>
+<title>Fight Club PS Store</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Saving: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache ready.";setTimeout(function(){window.msgs.innerHTML="Close and reopen your browser.";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Cache error. Clear browser data and reopen your browser.";};
+</script>
+<h1 style="color:#a9ddff">Offline setup</h1>
+
+<br>
+<h1 id=msgs style="font-size: 30px;margin-top: 77px;margin-bottom: 455px;">Preparing...</h1>
+
+</body>
+</html>
