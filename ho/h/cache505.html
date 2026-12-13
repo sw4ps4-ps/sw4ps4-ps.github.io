@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" manifest="505.manifest">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fight Club PS Store | Offline Cache</title>
+<link rel="stylesheet" href="../style.css">
+
+<style>
+html, body.fc-cache { width:100%; height:100%; margin:0; padding:0; overflow:hidden; background:#061323; color:#f5f9ff; font-family:Arial,Helvetica,sans-serif; }
+body.fc-cache { position:relative; }
+body.fc-cache::before { content:none; }
+.fc-backdrop { position:absolute; top:50%; left:0; width:100%; margin:0; transform:translateY(-50%); pointer-events:none; }
+.fc-backdrop img { display:block; width:100%; height:auto; }
+.fc-backdrop svg { position:absolute; top:0; left:0; width:100%; height:100%; }
+.fc-cache #msgs, .fc-cache .fc-message {
+  position:absolute; z-index:1; top:5%; left:4%; max-width:52%; box-sizing:border-box;
+  margin:0 !important; padding:10px 17px; border:1px solid #355675; border-left:3px solid #75d7ff;
+  border-radius:5px; background:rgba(5,19,37,.9); text-align:left;
+  color:#f3f8ff; font:600 18px/1.35 Arial,Helvetica,sans-serif !important; text-shadow:none;
+}
+.fc-cache .fc-message[hidden] { display:none; }
+.fc-cache.fc-localized #msgs { position:absolute; width:1px; height:1px; padding:0; border:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+.fc-credits { position:absolute; z-index:1; left:4%; bottom:1.5%; max-width:90%; box-sizing:border-box; margin:0; padding:3px 8px;
+  background:rgba(5,19,37,.86); border-radius:3px; color:#bacad8; font:12px/1.4 Arial,Helvetica,sans-serif; text-align:left; }
+.fc-credits a { color:#a6daff; text-decoration:underline; }
+@media(max-aspect-ratio:16/9) { .fc-backdrop { width:177.7778vh; left:auto; right:0; } }
+@media(max-aspect-ratio:3/2) { .fc-backdrop { transform:translate(3.5%,-50%); } }
+@media(min-aspect-ratio:2/1) { .fc-backdrop { top:0; transform:translateY(-4%); } }
+@media(min-aspect-ratio:23/10) { .fc-backdrop { width:200vh; top:50%; left:auto; right:0; transform:translateY(-50%); } }
+@media (orientation:portrait) {
+  .fc-cache #msgs, .fc-cache .fc-message { top:auto; bottom:5%; left:4%; max-width:92%; font-size:16px !important; }
+  .fc-cache.fc-has-credits #msgs { bottom:12%; }
+  .fc-credits { max-width:92%; font-size:11px; }
+}
+</style>
+</head>
+<body class="fc-cache fc-has-credits">
+<script>
+history.replaceState(null,null,'index.html');var histlength=history.length;history.go(-histlength);
+function DLProgress(e){Percent=(Math.round(e.loaded / e.total * 100));window.msgs.innerHTML="Installing Offline Cache: " + Percent + "%";}
+function DisplayCacheProgress(){window.msgs.innerHTML="Cache Installed Successfully ✔";setTimeout(function(){window.msgs.innerHTML="Now Close And Re-Open Your Browser ...";},1500);}
+window.applicationCache.addEventListener("progress",DLProgress,false);
+window.applicationCache.oncached=function(e){DisplayCacheProgress();};
+window.applicationCache.onupdateready=function(e){DisplayCacheProgress();};
+window.applicationCache.onerror=function(e){window.msgs.innerHTML="Error Installing Cache! - Clear and Re-Open Your Browser ...";};
+</script>
+<figure class="fc-backdrop"><img src="../waves.svg" width="1920" height="1080" alt="Fight Club PS Store, Belbeis – El Zohour. Phone: 01015505669."><svg viewBox="0 0 768 432" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect x="586" y="178" width="137" height="19" fill="#030914"/><text x="650" y="191.6" text-anchor="middle" fill="#fff" font-family="Arial,sans-serif" font-weight="bold" font-size="12">Belbeis – El Zohour</text></svg></figure>
+<h1 id="msgs" role="status" aria-live="polite">Starting Cache Installation...</h1>
+<footer class="fc-credits">Host by GamerHack · Special thanks to <a href="https://twitter.com/_AlAzif">@_AlAzif</a> ChendoChap <a href="https://x.com/Kameleonre_">@Kameleonre_</a> SiSTR0 Abc ...</footer>
+</body>
+</html>
